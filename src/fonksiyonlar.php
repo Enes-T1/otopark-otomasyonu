@@ -36,6 +36,17 @@ function plaka_duzenle(string $plaka): string
     return '';
 }
 
+// Kullanıcıları okur. Deneme için hazır "admin" hesabı yoksa ekler.
+function kullanicilari_oku(): array
+{
+    $kullanicilar = veri_oku(veri_yolu('kullanicilar'));
+    if (!in_array('admin', array_map('strtolower', array_column($kullanicilar, 'ad')), true)) {
+        $kullanicilar[] = ['ad' => 'admin', 'sifre' => password_hash('Admin2026', PASSWORD_DEFAULT)];
+        veri_yaz(veri_yolu('kullanicilar'), $kullanicilar);
+    }
+    return $kullanicilar;
+}
+
 // Şifre gücü: eksik kalan kuralların listesini döndürür (boşsa şifre güçlüdür)
 function sifre_eksikleri(string $sifre): array
 {

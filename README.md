@@ -17,7 +17,9 @@ PHP 8.0 veya üstü gerekir. Proje klasöründe:
 
     php -S localhost:8000 -t public
 
-Tarayıcıda `http://localhost:8000` adresini açın ve önce görevli kaydı oluşturun.
+Tarayıcıda `http://localhost:8000` adresini açın (port engelliyse 8080 kullanın).
+
+Deneme hesabı: kullanıcı adı `admin`, şifre `Admin2026`. Yalnızca ders denemesi içindir.
 
 Testler:
 

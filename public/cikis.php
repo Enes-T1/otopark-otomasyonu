@@ -52,6 +52,13 @@ sayfa_basi('Çıkış: ' . $arac['plaka']);
     <button>Yeniden hesapla</button>
 </form>
 
+<div class="hizli">
+    <span>Girişten ne kadar sonra çıktı?</span>
+    <?php foreach ([15 => '15 dk', 60 => '1 saat', 90 => '1,5 saat', 180 => '3 saat'] as $dk => $yazi): ?>
+    <a href="cikis.php?plaka=<?= urlencode($arac['plaka']) ?>&amp;cikis=<?= urlencode(date('Y-m-d\TH:i', $arac['giris'] + $dk * 60)) ?>"><?= $yazi ?></a>
+    <?php endforeach; ?>
+</div>
+
 <?php if ($hata): ?>
     <p class="hata"><?= e($hata) ?></p>
 <?php else: ?>

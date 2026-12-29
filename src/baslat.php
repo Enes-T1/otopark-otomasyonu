@@ -66,7 +66,8 @@ function sayfa_basi(string $baslik): void
         echo '<form method="post" action="oturum_kapat.php">' . csrf_alani();
         echo '<button>Oturumu kapat (' . e($_SESSION['kullanici']) . ')</button></form></nav>';
     }
-    echo '</header><main><h1>' . e($baslik) . '</h1>';
+    $sinif = empty($_SESSION['kullanici']) ? ' class="orta"' : '';
+    echo '</header><main' . $sinif . '><h1>' . e($baslik) . '</h1>';
 }
 
 function sayfa_sonu(): void

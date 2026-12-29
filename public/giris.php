@@ -5,7 +5,7 @@ $hata = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_kontrol();
-    foreach (veri_oku(veri_yolu('kullanicilar')) as $k) {
+    foreach (kullanicilari_oku() as $k) {
         if ($k['ad'] === post('ad') && password_verify((string) ($_POST['sifre'] ?? ''), $k['sifre'])) {
             session_regenerate_id(true);
             $_SESSION['kullanici'] = $k['ad'];

@@ -71,7 +71,7 @@ sayfa_basi('Otopark durumu');
     <tr>
         <td><?= e($arac['plaka']) ?></td>
         <td><?= date('d.m.Y H:i', $arac['giris']) ?></td>
-        <td><a href="cikis.php?plaka=<?= urlencode($arac['plaka']) ?>">Ücreti hesapla</a></td>
+        <td><a href="cikis.php?plaka=<?= urlencode($arac['plaka']) ?>">Araç çıkışı / ücret</a></td>
     </tr>
     <?php endforeach; ?>
     <?php if (!$liste): ?><tr><td colspan="3">Araç bulunamadı.</td></tr><?php endif; ?>

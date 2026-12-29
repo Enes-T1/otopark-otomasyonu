@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_kontrol();
     $ad = post('ad');
     $sifre = (string) ($_POST['sifre'] ?? '');
-    $kullanicilar = veri_oku(veri_yolu('kullanicilar'));
+    $kullanicilar = kullanicilari_oku();
     $eksik = sifre_eksikleri($sifre);
 
     if (!preg_match('/^[a-zA-Z0-9_]{3,20}$/', $ad)) {
