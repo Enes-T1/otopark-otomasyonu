@@ -37,6 +37,11 @@ Testler:
 dilimin başladığı saate göre gündüz ya da gece ücreti uygulanır. 15 dakikayı aşan araçta
 ücretsiz süre toplamdan düşülmez.
 
+## Ücretsiz PHP sunucusunda yayınlama
+GitHub Pages PHP çalıştırmaz. Proje dosyalarının tamamını sunucunun `htdocs` klasörüne yükleyin.
+Kökteki `index.php` giriş sayfasına yönlendirir; `.htaccess` dosyaları `src`, `data` ve `tests`
+klasörlerine tarayıcıdan erişimi kapatır.
+
 ## Klasörler
 - `public/` tarayıcıdan açılan sayfalar
 - `src/` fonksiyonlar ve ücret hesabı
